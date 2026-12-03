@@ -2953,6 +2953,7 @@ type UserSystemInformation struct {
 	ScreenWidth        *uint32                `protobuf:"varint,18,opt,name=screen_width,json=screenWidth" json:"screen_width,omitempty"`
 	ScreenHeight       *uint32                `protobuf:"varint,19,opt,name=screen_height,json=screenHeight" json:"screen_height,omitempty"`
 	PreciseFrameRate   *bool                  `protobuf:"varint,20,opt,name=precise_frame_rate,json=preciseFrameRate" json:"precise_frame_rate,omitempty"`
+	ScreenRefreshRate  *uint32                `protobuf:"varint,21,opt,name=screen_refresh_rate,json=screenRefreshRate" json:"screen_refresh_rate,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -3118,6 +3119,13 @@ func (x *UserSystemInformation) GetPreciseFrameRate() bool {
 		return *x.PreciseFrameRate
 	}
 	return false
+}
+
+func (x *UserSystemInformation) GetScreenRefreshRate() uint32 {
+	if x != nil && x.ScreenRefreshRate != nil {
+		return *x.ScreenRefreshRate
+	}
+	return 0
 }
 
 type GamePerformanceSettings struct {
@@ -3654,7 +3662,7 @@ const file_steammessages_base_proto_rawDesc = "" +
 	"\x1econtent_descriptors_to_exclude\x18\x01 \x03(\v23.UserContentDescriptorPreferences.ContentDescriptorR\x1bcontentDescriptorsToExclude\x1ao\n" +
 	"\x11ContentDescriptor\x121\n" +
 	"\x14content_descriptorid\x18\x01 \x01(\rR\x13contentDescriptorid\x12'\n" +
-	"\x0ftimestamp_added\x18\x02 \x01(\rR\x0etimestampAdded\"\x9f\x05\n" +
+	"\x0ftimestamp_added\x18\x02 \x01(\rR\x0etimestampAdded\"\xcf\x05\n" +
 	"\x15UserSystemInformation\x12\"\n" +
 	"\fmanufacturer\x18\x01 \x01(\tR\fmanufacturer\x12\x14\n" +
 	"\x05model\x18\x02 \x01(\tR\x05model\x12\"\n" +
@@ -3680,7 +3688,8 @@ const file_steammessages_base_proto_rawDesc = "" +
 	"\tvram_size\x18\x11 \x01(\rR\bvramSize\x12!\n" +
 	"\fscreen_width\x18\x12 \x01(\rR\vscreenWidth\x12#\n" +
 	"\rscreen_height\x18\x13 \x01(\rR\fscreenHeight\x12,\n" +
-	"\x12precise_frame_rate\x18\x14 \x01(\bR\x10preciseFrameRate\"\xeb\x03\n" +
+	"\x12precise_frame_rate\x18\x14 \x01(\bR\x10preciseFrameRate\x12.\n" +
+	"\x13screen_refresh_rate\x18\x15 \x01(\rR\x11screenRefreshRate\"\xeb\x03\n" +
 	"\x17GamePerformanceSettings\x12l\n" +
 	"\asetting\x18\x01 \x01(\x0e20.GamePerformanceSettings.EGamePerformanceSetting: k_EGamePerformanceSetting_NotSetR\asetting\x122\n" +
 	"\x15game_resolution_width\x18\x02 \x01(\rR\x13gameResolutionWidth\x124\n" +
