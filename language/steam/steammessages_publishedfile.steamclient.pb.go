@@ -2090,6 +2090,7 @@ type CPublishedFile_GetItemInfo_Response struct {
 	UpdateTime    *uint32                                                 `protobuf:"varint,1,opt,name=update_time,json=updateTime" json:"update_time,omitempty"`
 	WorkshopItems []*CPublishedFile_GetItemInfo_Response_WorkshopItemInfo `protobuf:"bytes,2,rep,name=workshop_items,json=workshopItems" json:"workshop_items,omitempty"`
 	PrivateItems  []uint64                                                `protobuf:"fixed64,3,rep,name=private_items,json=privateItems" json:"private_items,omitempty"`
+	BannedItems   []uint64                                                `protobuf:"fixed64,4,rep,name=banned_items,json=bannedItems" json:"banned_items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2141,6 +2142,13 @@ func (x *CPublishedFile_GetItemInfo_Response) GetWorkshopItems() []*CPublishedFi
 func (x *CPublishedFile_GetItemInfo_Response) GetPrivateItems() []uint64 {
 	if x != nil {
 		return x.PrivateItems
+	}
+	return nil
+}
+
+func (x *CPublishedFile_GetItemInfo_Response) GetBannedItems() []uint64 {
+	if x != nil {
+		return x.BannedItems
 	}
 	return nil
 }
@@ -5102,6 +5110,7 @@ type CPublishedFile_GetItemChanges_Response struct {
 	state         protoimpl.MessageState                                     `protogen:"open.v1"`
 	UpdateTime    *uint32                                                    `protobuf:"varint,1,opt,name=update_time,json=updateTime" json:"update_time,omitempty"`
 	WorkshopItems []*CPublishedFile_GetItemChanges_Response_WorkshopItemInfo `protobuf:"bytes,2,rep,name=workshop_items,json=workshopItems" json:"workshop_items,omitempty"`
+	BannedItems   []uint64                                                   `protobuf:"fixed64,3,rep,name=banned_items,json=bannedItems" json:"banned_items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5146,6 +5155,13 @@ func (x *CPublishedFile_GetItemChanges_Response) GetUpdateTime() uint32 {
 func (x *CPublishedFile_GetItemChanges_Response) GetWorkshopItems() []*CPublishedFile_GetItemChanges_Response_WorkshopItemInfo {
 	if x != nil {
 		return x.WorkshopItems
+	}
+	return nil
+}
+
+func (x *CPublishedFile_GetItemChanges_Response) GetBannedItems() []uint64 {
+	if x != nil {
+		return x.BannedItems
 	}
 	return nil
 }
@@ -7813,12 +7829,13 @@ const file_steammessages_publishedfile_steamclient_proto_rawDesc = "" +
 	"\fWorkshopItem\x12*\n" +
 	"\x11published_file_id\x18\x01 \x01(\x06R\x0fpublishedFileId\x12!\n" +
 	"\ftime_updated\x18\x02 \x01(\rR\vtimeUpdated\x12d\n" +
-	"\x10desired_revision\x18\x03 \x01(\x0e2\x17.EPublishedFileRevision: k_EPublishedFileRevision_DefaultR\x0fdesiredRevision\"\x84\x04\n" +
+	"\x10desired_revision\x18\x03 \x01(\x0e2\x17.EPublishedFileRevision: k_EPublishedFileRevision_DefaultR\x0fdesiredRevision\"\xa7\x04\n" +
 	"#CPublishedFile_GetItemInfo_Response\x12\x1f\n" +
 	"\vupdate_time\x18\x01 \x01(\rR\n" +
 	"updateTime\x12\\\n" +
 	"\x0eworkshop_items\x18\x02 \x03(\v25.CPublishedFile_GetItemInfo_Response.WorkshopItemInfoR\rworkshopItems\x12#\n" +
-	"\rprivate_items\x18\x03 \x03(\x06R\fprivateItems\x1a\xb8\x02\n" +
+	"\rprivate_items\x18\x03 \x03(\x06R\fprivateItems\x12!\n" +
+	"\fbanned_items\x18\x04 \x03(\x06R\vbannedItems\x1a\xb8\x02\n" +
 	"\x10WorkshopItemInfo\x12*\n" +
 	"\x11published_file_id\x18\x01 \x01(\x06R\x0fpublishedFileId\x12!\n" +
 	"\ftime_updated\x18\x02 \x01(\rR\vtimeUpdated\x12\x1f\n" +
@@ -8125,11 +8142,12 @@ const file_steammessages_publishedfile_steamclient_proto_rawDesc = "" +
 	"\x11last_time_updated\x18\x02 \x01(\rR\x0flastTimeUpdated\x12\"\n" +
 	"\rnum_items_max\x18\x03 \x01(\rR\vnumItemsMax\x12d\n" +
 	"\x10desired_revision\x18\x04 \x01(\x0e2\x17.EPublishedFileRevision: k_EPublishedFileRevision_DefaultR\x0fdesiredRevision\x120\n" +
-	"\x14include_legacy_items\x18\x05 \x01(\bR\x12includeLegacyItems\"\x8e\x03\n" +
+	"\x14include_legacy_items\x18\x05 \x01(\bR\x12includeLegacyItems\"\xb1\x03\n" +
 	"&CPublishedFile_GetItemChanges_Response\x12\x1f\n" +
 	"\vupdate_time\x18\x01 \x01(\rR\n" +
 	"updateTime\x12_\n" +
-	"\x0eworkshop_items\x18\x02 \x03(\v28.CPublishedFile_GetItemChanges_Response.WorkshopItemInfoR\rworkshopItems\x1a\xe1\x01\n" +
+	"\x0eworkshop_items\x18\x02 \x03(\v28.CPublishedFile_GetItemChanges_Response.WorkshopItemInfoR\rworkshopItems\x12!\n" +
+	"\fbanned_items\x18\x03 \x03(\x06R\vbannedItems\x1a\xe1\x01\n" +
 	"\x10WorkshopItemInfo\x12*\n" +
 	"\x11published_file_id\x18\x01 \x01(\x06R\x0fpublishedFileId\x12!\n" +
 	"\ftime_updated\x18\x02 \x01(\rR\vtimeUpdated\x12\x1f\n" +

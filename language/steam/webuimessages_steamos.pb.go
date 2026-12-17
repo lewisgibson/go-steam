@@ -125,6 +125,7 @@ type CSteamOSManagerState struct {
 	IsExtendedCecAvailable               *bool                  `protobuf:"varint,35,opt,name=is_extended_cec_available,json=isExtendedCecAvailable" json:"is_extended_cec_available,omitempty"`
 	IsExtendedCecWakeDeviceSupported     *bool                  `protobuf:"varint,36,opt,name=is_extended_cec_wake_device_supported,json=isExtendedCecWakeDeviceSupported" json:"is_extended_cec_wake_device_supported,omitempty"`
 	IsEcLoggingAvailable                 *bool                  `protobuf:"varint,37,opt,name=is_ec_logging_available,json=isEcLoggingAvailable" json:"is_ec_logging_available,omitempty"`
+	IsWifiPowerManagementAvailable       *bool                  `protobuf:"varint,38,opt,name=is_wifi_power_management_available,json=isWifiPowerManagementAvailable" json:"is_wifi_power_management_available,omitempty"`
 	unknownFields                        protoimpl.UnknownFields
 	sizeCache                            protoimpl.SizeCache
 }
@@ -393,6 +394,13 @@ func (x *CSteamOSManagerState) GetIsExtendedCecWakeDeviceSupported() bool {
 func (x *CSteamOSManagerState) GetIsEcLoggingAvailable() bool {
 	if x != nil && x.IsEcLoggingAvailable != nil {
 		return *x.IsEcLoggingAvailable
+	}
+	return false
+}
+
+func (x *CSteamOSManagerState) GetIsWifiPowerManagementAvailable() bool {
+	if x != nil && x.IsWifiPowerManagementAvailable != nil {
+		return *x.IsWifiPowerManagementAvailable
 	}
 	return false
 }
@@ -2130,7 +2138,7 @@ const file_webuimessages_steamos_proto_rawDesc = "" +
 	"is_running\x18\x01 \x01(\bR\tisRunning\x12\x1a\n" +
 	"\bprogress\x18\x02 \x01(\x05R\bprogress\x12,\n" +
 	"\x12is_restart_pending\x18\x03 \x01(\bR\x10isRestartPending\x12<\n" +
-	"\x1artime_estimated_completion\x18\x04 \x01(\aR\x18rtimeEstimatedCompletion\"\x83\x10\n" +
+	"\x1artime_estimated_completion\x18\x04 \x01(\aR\x18rtimeEstimatedCompletion\"\xcf\x10\n" +
 	"\x14CSteamOSManagerState\x120\n" +
 	"\x14is_service_available\x18\x01 \x01(\bR\x12isServiceAvailable\x12\x1d\n" +
 	"\n" +
@@ -2166,7 +2174,8 @@ const file_webuimessages_steamos_proto_rawDesc = "" +
 	"\x1dis_desktop_default_login_mode\x18\" \x01(\bR\x19isDesktopDefaultLoginMode\x129\n" +
 	"\x19is_extended_cec_available\x18# \x01(\bR\x16isExtendedCecAvailable\x12O\n" +
 	"%is_extended_cec_wake_device_supported\x18$ \x01(\bR isExtendedCecWakeDeviceSupported\x125\n" +
-	"\x17is_ec_logging_available\x18% \x01(\bR\x14isEcLoggingAvailable\"\"\n" +
+	"\x17is_ec_logging_available\x18% \x01(\bR\x14isEcLoggingAvailable\x12J\n" +
+	"\"is_wifi_power_management_available\x18& \x01(\bR\x1eisWifiPowerManagementAvailable\"\"\n" +
 	" CSteamOSManager_GetState_Request\"P\n" +
 	"!CSteamOSManager_GetState_Response\x12+\n" +
 	"\x05state\x18\x01 \x01(\v2\x15.CSteamOSManagerStateR\x05state\"+\n" +
